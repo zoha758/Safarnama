@@ -1,0 +1,57 @@
+services:
+  - type: web
+    name: safarnama
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    port: 5000
+    envVars:
+      # --- AI Service ---
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: OPENWEATHER_KEY
+        sync: false
+      - key: ORS_API_KEY
+        sync: false
+      - key: PYTHON_SERVICE_URL
+        value: http://localhost:8000
+        
+      # --- Node Backend Settings ---
+      - key: PORT
+        value: 5000
+      - key: NODE_ENV
+        value: production
+      - key: CLIENT_URL
+        value: https://YOUR-APP.onrender.com
+      - key: VITE_API_URL
+        value: https://YOUR-APP.onrender.com/api/v1
+      - key: VITE_SOCKET_URL
+        value: wss://YOUR-APP.onrender.com
+      - key: MONGODB_URI
+        sync: false
+      - key: VITE_GOOGLE_CLIENT_ID
+        sync: false
+        
+      # --- Security / JWT ---
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: JWT_RESET_SECRET
+        generateValue: true
+        
+      # --- 3rd Party Integrations ---
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: EMAIL_USER
+        sync: false
+      - key: EMAIL_PASS
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
